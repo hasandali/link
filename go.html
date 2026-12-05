@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function() {
+    var params = new URLSearchParams(window.location.search);
+    var to = params.get("to");
+    if (to) {
+        try {
+            var url = new URL(to);
+            if (url.protocol === "http:" || url.protocol === "https:") {
+                window.location.replace(url.href);
+                return;
+            }
+        } catch (e) {}
+    }
+})();
+</script>
+</head>
+<body></body>
+</html>
